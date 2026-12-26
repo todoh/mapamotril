@@ -57,6 +57,76 @@ body.game header,body.game nav,body.game aside,body.game #light,body.game footer
 body:not(.game) :is(#gameHud,#touchPad,#crosshair,#respawnOverlay){display:none!important}
 #backMap{white-space:nowrap;color:var(--mint);font-weight:600}
 #photoSlot small{letter-spacing:normal}
+
+/* Interfaz táctil */
+#compactSpeed,#lightToggle{display:none}
+@media (pointer:coarse), (any-pointer:coarse) and (max-width:1100px){
+ body{--edge:max(8px,env(safe-area-inset-left),env(safe-area-inset-right));--base:max(10px,env(safe-area-inset-bottom));overscroll-behavior:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+ button,summary,select{touch-action:manipulation}
+ header,nav{top:8px;padding:3px;gap:2px;border-radius:13px}
+ header{left:var(--edge);max-width:calc(100vw - 198px)}
+ header svg,header div,#help,#pos,#brandMark,#gameHelp,.interactionIcon,#profileHud .hudEquipment{display:none}
+ #place,nav button,nav #spawnTransportMap{height:42px;font-size:12px;padding:6px;min-width:0}
+ #place{width:160px}
+ nav{left:auto;right:var(--edge)}
+ aside{top:66px;right:var(--edge);padding:3px;gap:1px}
+ aside button{height:42px;line-height:15px;padding:3px}
+ body:not(.game) #lightToggle{display:block;position:fixed;left:var(--edge);top:66px;z-index:3;background:#10242ae8;min-height:42px}
+ body:not(.showLight) #light{display:none}
+ #light{left:var(--edge);top:112px;bottom:auto;max-height:calc(100dvh - 125px);overflow:auto;z-index:4}
+ #light button{min-height:38px}
+ footer{display:flex;bottom:var(--base);padding:5px 10px;gap:3px;max-height:45dvh;overflow:auto}
+ footer details:not([open]) summary{padding:5px}
+ footer:has(.legalLinks){gap:0;padding:3px 10px}
+ footer .legalLinks a{padding:7px 3px}
+ .legalLinks{font-size:12px;line-height:2}
+ dialog,#vehicleMenu{max-height:92dvh;overflow:auto;overscroll-behavior:contain}
+ #gameHud{display:block;padding:0}
+ #hudLocation,#hudServices{position:absolute;top:8px}
+ #hudLocation{left:var(--edge);width:min(230px,calc(100vw - 190px));padding:4px 8px;display:block}
+ #gameMode{display:none}
+ #teleport{height:32px;font-size:12px}
+ #profileHud{padding:0;font-size:10px}
+ #hudServices{right:var(--edge);gap:4px;z-index:8}
+ #hudServices :is(#backMap,#spawnTransport,summary){min-height:44px;padding:8px;font-size:12px}
+ #soundControls{top:49px;max-height:calc(100dvh - 68px);overflow:auto}
+ #hudInteraction{position:absolute;top:74px;left:var(--edge);max-width:calc(100vw - 180px)}
+ .interactionRow{padding:3px 6px;gap:4px;flex-wrap:wrap}
+ #vehicleStatus{font-size:11px;max-width:135px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+ #vehicleAction{min-height:42px}
+ body.driving #vehicleStatus{display:none}
+ #touchPad{display:flex;inset:auto var(--edge) var(--base) var(--edge);justify-content:flex-end;align-items:flex-end;gap:7px;pointer-events:none}
+ #moveStick,#touchPad button{pointer-events:auto;touch-action:none}
+ #moveStick{position:absolute;left:4px;bottom:4px;width:clamp(104px,30vmin,144px);aspect-ratio:1;border:2px solid #ffffff59;background:#0e202976;border-radius:50%;display:grid;place-items:center;box-shadow:inset 0 0 0 12px #fff1}
+ #moveStick i{width:42%;aspect-ratio:1;border-radius:50%;background:#a7f5d6dc;border:2px solid white;box-shadow:0 3px 10px #0005;pointer-events:none}
+ #touchPad button{width:clamp(48px,14vmin,66px);height:clamp(48px,14vmin,66px);border-radius:50%;font-size:22px}
+ #touchPad [data-key=Space]{width:64px;height:64px;background:#a7f5d6de;color:#12242c}
+ body:not(.driving) #touchPad [data-key=KeyP],body:is(.skating,.bmxMode) #touchPad [data-key=KeyP]{display:none}
+ body.driving:not(.skating,.bmxMode,.motocrossMode) #touchPad [data-key=ShiftLeft]{display:none}
+ #touchPad button[data-key=Space],#touchPad button[data-key=ShiftLeft]{font-size:0}
+ #touchPad button[data-key]::after{font-size:12px;font-weight:650}
+ #touchPad [data-key=ShiftLeft]::after{content:"Correr"}
+ body:is(.bmxMode,.motocrossMode) #touchPad [data-key=ShiftLeft]::after{content:"Freno"}
+ body.skating #touchPad [data-key=ShiftLeft]::after{content:"Extra"}
+ #touchPad [data-key=Space]::after{content:"Saltar"}
+ body.driving:not(.skating,.bmxMode,.motocrossMode) #touchPad [data-key=Space]::after{content:"Frenar"}
+ #touchPad #tricks{display:none;position:absolute;bottom:72px;right:0;font-size:12px;width:64px;height:44px;border-radius:15px}
+ body:is(.skating,.bmxMode,.motocrossMode) #touchPad #tricks{display:block}
+ body.game :is(#skateTouch,#bmxTouch,#motoTouch){display:none;bottom:calc(var(--base) + 72px);right:calc(var(--edge) + 70px);max-height:calc(100dvh - 150px);overflow:auto;grid-template-columns:repeat(2,66px);gap:4px}
+ body.game.showTricks.skating #skateTouch,body.game.showTricks.bmxMode #bmxTouch,body.game.showTricks.motocrossMode #motoTouch{display:grid}
+ :is(#skateTouch,#bmxTouch,#motoTouch) button{padding:4px;min-height:42px;touch-action:none}
+ body.game button.pressed,#touchPad button.pressed{background:#fff;color:#123}
+ @media(max-height:440px) and (min-width:540px){
+  body.game :is(#skateTouch,#bmxTouch,#motoTouch){grid-template-columns:repeat(4,64px);right:calc(var(--edge) + 72px);max-height:calc(100dvh - 130px)}
+ }
+ #dashCluster,#skateHud{position:absolute;right:var(--edge);top:60px;width:auto;max-width:47vw;padding:5px 8px;gap:4px;font-size:11px}
+ #dashCluster{display:flex;flex-wrap:wrap;justify-content:end}
+ #speedGauge,#gearBlock,#rpmTrack,#dashFlags .dashFlag:not(.active){display:none}
+ #compactSpeed{display:block;font-weight:bold}
+ #dashFlags{display:flex;gap:4px}
+ #cameraToggle{min-height:40px}
+ #skateHud .skateHudTop,#skateFeedback{font-size:11px}
+}
 </style></head><body><div id="boot" role="status" aria-live="polite">
  <div><small>MOTRIL &nbsp; / &nbsp; 3D</small><progress id="progress" max="100" value="2" aria-label="Carga del mapa"></progress><span id="loadText">Preparando el mapa</span></div>
 </div>
@@ -100,7 +170,7 @@ addEventListener('error',e=>{if(!loadFailed&&((e.error&&(!e.filename||e.filename
   <div id="hudInteraction"><div class="hudSurface interactionRow"><span class="interactionIcon" aria-hidden="true">⌖</span><output id="vehicleStatus">Busca un coche</output><button id="vehicleAction" disabled>Entrar / salir (E)</button></div><div id="gameHelp"></div></div>
   <div id="dashCluster" hidden aria-label="Cuadro de instrumentos"><canvas id="speedGauge" width="368" height="306" aria-label="Velocímetro"></canvas><div id="gearBlock"><span id="gearLabel">MARCHA</span><output id="gearNumber">1</output><output id="rpmValue">850</output><span id="rpmLabel">RPM</span></div><div id="rpmTrack" aria-hidden="true"></div><div id="dashFlags"><span id="parkFlag" class="dashFlag">Ⓟ FRENO</span><span id="brakeFlag" class="dashFlag">FRENO</span><button id="cameraToggle" title="Cambiar cámara">V · Cámara</button></div></div>
 </section><div id="respawnOverlay" hidden role="status" aria-live="assertive"><div><strong>Reapareciendo</strong><span>Buscando un lugar seguro</span></div></div><div id="crosshair" aria-hidden="true"></div><div id="touchPad" aria-label="Movimiento"><span></span><button data-key="KeyW" aria-label="Avanzar">↑</button><span></span><button data-key="KeyA" aria-label="Izquierda">←</button><button data-key="KeyS" aria-label="Retroceder">↓</button><button data-key="KeyD" aria-label="Derecha">→</button><button data-key="ShiftLeft" aria-label="Correr">⇧</button><button data-key="Space" aria-label="Saltar o frenar">⤒</button><button data-key="KeyP" aria-label="Freno de estacionamiento">P</button></div>
-<script defer src="three-5c9d212b.js" onload="loadStep(5,'Cargando relieve y ortofotos')"></script><script defer src="orbit-f708f71c.js" onload="loadStep(9,'Cargando relieve y ortofotos')"></script><script defer src="relieve-1-fe315e0e.js"></script><script defer src="relieve-2-76cba44d.js"></script><script defer src="relieve-3-dc311aaf.js"></script><script defer src="mdt-50fb9de5.js" onload="loadStep(13,'Cargando relieve y ortofotos')"></script><script defer src="casas-c4435ace.js" onload="loadStep(21,'Cargando relieve y ortofotos')"></script><script defer src="entorno-9f84e8a7.js" onload="loadStep(25,'Cargando relieve y ortofotos')"></script><script defer src="ciudad-5b430b9e.js" onload="loadStep(29,'Cargando la ciudad')"></script><script defer src="parcelas-a4f26e18.js" onload="loadStep(37,'Cargando la ciudad')"></script><script defer src="copas-a98a94d0.js" onload="loadStep(45,'Cargando la ciudad')"></script><script defer src="parqueDatos-dc696f63.js" onload="loadStep(49,'Cargando la ciudad')"></script><script defer src="base7-4b339f9c.js" onload="loadStep(57,'Cargando la ciudad')"></script><script defer src="cyca-d33ae0d4.js"></script><script defer src="la-palma-c497719f.js"></script><script defer src="huerta-ec918b1d.js"></script><script defer src="detalle-fachadas-51b65004.js"></script><script defer src="perfiles-locales-ef50d7e5.js"></script><script defer src="cubiertas-7c4acf61.js"></script><script defer src="santa-ana-6308486d.js"></script><script defer src="litoral-datos-dbe3271a.js"></script><script defer src="litoral-a733adda.js"></script><script defer src="poniente-53ca9670.js"></script><script defer src="agro-datos-7a54520d.js"></script><script defer src="agro-dba3e83f.js"></script><script defer src="suelo-datos-20ddbd5c.js"></script><script defer src="lagos-e040ddaf.js"></script><script defer src="atlas-99d76748.js" onload="loadStep(61,'Cargando la ciudad')"></script><script defer src="motril-audio-5b4710e0.js"></script><script defer src="motril-trafico-17323390.js"></script><script defer src="motril-vehiculos-8719df94.js"></script><script defer src="motril-juego-9392695f.js"></script><script data-consent>
+<script defer src="three-5c9d212b.js" onload="loadStep(5,'Cargando relieve y ortofotos')"></script><script defer src="orbit-f708f71c.js" onload="loadStep(9,'Cargando relieve y ortofotos')"></script><script defer src="relieve-1-fe315e0e.js"></script><script defer src="relieve-2-76cba44d.js"></script><script defer src="relieve-3-dc311aaf.js"></script><script defer src="mdt-50fb9de5.js" onload="loadStep(13,'Cargando relieve y ortofotos')"></script><script defer src="casas-c4435ace.js" onload="loadStep(21,'Cargando relieve y ortofotos')"></script><script defer src="entorno-9f84e8a7.js" onload="loadStep(25,'Cargando relieve y ortofotos')"></script><script defer src="ciudad-5b430b9e.js" onload="loadStep(29,'Cargando la ciudad')"></script><script defer src="parcelas-a4f26e18.js" onload="loadStep(37,'Cargando la ciudad')"></script><script defer src="copas-a98a94d0.js" onload="loadStep(45,'Cargando la ciudad')"></script><script defer src="parqueDatos-dc696f63.js" onload="loadStep(49,'Cargando la ciudad')"></script><script defer src="base7-4b339f9c.js" onload="loadStep(57,'Cargando la ciudad')"></script><script defer src="cyca-d33ae0d4.js"></script><script defer src="la-palma-c497719f.js"></script><script defer src="huerta-ec918b1d.js"></script><script defer src="detalle-fachadas-51b65004.js"></script><script defer src="perfiles-locales-ef50d7e5.js"></script><script defer src="cubiertas-7c4acf61.js"></script><script defer src="santa-ana-6308486d.js"></script><script defer src="litoral-datos-dbe3271a.js"></script><script defer src="litoral-a733adda.js"></script><script defer src="poniente-53ca9670.js"></script><script defer src="agro-datos-7a54520d.js"></script><script defer src="agro-dba3e83f.js"></script><script defer src="suelo-datos-20ddbd5c.js"></script><script defer src="lagos-e040ddaf.js"></script><script defer src="atlas-350859cf.js" onload="loadStep(61,'Cargando la ciudad')"></script><script defer src="motril-audio-5b4710e0.js"></script><script defer src="motril-trafico-17323390.js"></script><script defer src="motril-vehiculos-d59eaeea.js"></script><script defer src="motril-juego-2728dd39.js"></script><script data-consent>
  document.querySelectorAll('.manageConsent').forEach(button=>button.onclick=()=>{
   if(typeof window.googlefc?.showRevocationMessage==='function')window.googlefc.showRevocationMessage()
   else alert('El panel de Google no está disponible. Consulta Cookies para ver cómo gestionar los datos desde tu navegador.')
